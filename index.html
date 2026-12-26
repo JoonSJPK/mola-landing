@@ -129,6 +129,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 // Web address of the Google Sheets script (see waitlist/README.md). Until it is filled in, the form says the list is not open.
 const WAITLIST = "https://script.google.com/macros/s/AKfycby-tDqDoKY0SJamTwEtnlGKcxa6RF-WtH9xpNnOeraegtWGi7Ij-1p-78qM7gWqJzT9/exec";
 
+// Which post the visitor came from: the tag in the link (mola5.com/?from=op-1), or else the site that sent them.
+const from = (() => { try { return new URLSearchParams(location.search).get("from") || (document.referrer && new URL(document.referrer).host !== location.host ? new URL(document.referrer).host : ""); } catch { return ""; } })();
 const form = document.querySelector("form"), said = document.getElementById("said"), email = form.email, send = form.querySelector("button");
 const say = (text, is = "") => { said.textContent = text; said.dataset.is = is; };
 form.addEventListener("submit", async e => {
@@ -139,7 +141,7 @@ form.addEventListener("submit", async e => {
   if (!WAITLIST) return say("The waitlist isn’t open yet. Please try again soon.", "bad");
   send.disabled = true; say("Joining…");
   try {
-    const answer = await (await fetch(WAITLIST, { method: "POST", body: new URLSearchParams({ email: address, website: form.website.value }) })).json();
+    const answer = await (await fetch(WAITLIST, { method: "POST", body: new URLSearchParams({ email: address, website: form.website.value, from }) })).json();
     if (!answer.ok) throw new Error(answer.error);
     form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list.</p>'; form.firstChild.focus({ preventScroll: true });
   } catch (problem) {
