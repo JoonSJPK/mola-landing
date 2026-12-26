@@ -57,6 +57,7 @@ input, button { font: inherit; font-size: 1.0625rem; color: inherit; background:
 section { position: relative }
 .film { margin-top: clamp(60px, 14vh, 170px) }
 .film video { aspect-ratio: 16 / 9; background: var(--paper) }
+.film video.tall { aspect-ratio: 4 / 5 }
 .controls { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.6em }
 .controls button { height: auto; padding: .4em 0; font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer }
 .controls button:hover { text-decoration-thickness: 2px }
@@ -151,8 +152,14 @@ document.getElementById("again").addEventListener("click", () => setTimeout(() =
 // The host only sends whole files, and a browser cannot jump back to the start of a film that arrives that way. So the film is fetched first and played from memory.
 const film = document.querySelector("video"), sound = document.getElementById("sound"), play = document.getElementById("play");
 let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches, onScreen = false, loading;
-const load = () => loading ??= fetch(film.getAttribute("src")).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-  .then(b => { film.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); }).catch(() => {});      // if this fails the film still plays from its address
+// Phones get the 4:5 film, whose captions are big enough to read there.
+const phone = matchMedia("(max-width: 760px)");
+const pick = () => { const name = phone.matches ? "film-tall" : "film"; film.classList.toggle("tall", phone.matches); film.poster = `img/${name}.jpg`; film.src = `${name}.mp4`; loading = undefined; };
+if (phone.matches) pick();
+phone.addEventListener("change", () => { pick(); if (onScreen) run(); });
+const load = () => loading ??= fetchFilm(film.getAttribute("src"));
+const fetchFilm = address => fetch(address).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(b => { if (film.getAttribute("src") === address) film.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); }).catch(() => {});      // if this fails the film still plays from its address
 const run = async () => {
   await load();
   if (stopped || !onScreen) return;
