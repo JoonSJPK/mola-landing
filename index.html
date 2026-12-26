@@ -147,16 +147,28 @@ form.addEventListener("submit", async e => {
 });
 document.getElementById("again").addEventListener("click", () => setTimeout(() => document.getElementById("email")?.focus({ preventScroll: true }), 700));
 
-// The film plays without sound while it is on screen; with reduced motion it waits for Play.
+// The film plays without sound, over and over, while it is on screen; with reduced motion it waits for Play.
+// The host only sends whole files, and a browser cannot jump back to the start of a film that arrives that way. So the film is fetched first and played from memory.
 const film = document.querySelector("video"), sound = document.getElementById("sound"), play = document.getElementById("play");
-let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches, onScreen = false, loading;
+const load = () => loading ??= fetch(film.getAttribute("src")).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(b => { film.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); }).catch(() => {});      // if this fails the film still plays from its address
+const run = async () => {
+  await load();
+  if (stopped || !onScreen) return;
+  try { await film.play(); } catch (problem) {
+    if (problem.name === "NotAllowedError" && !film.muted) { film.muted = true; hear(); film.play().catch(() => {}); }      // sound was refused: play without it
+  }
+};
 const label = () => { play.textContent = film.paused ? "Play" : "Pause"; };
+const hear = () => { sound.textContent = film.muted ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", String(!film.muted)); };
 film.addEventListener("play", label); film.addEventListener("pause", label);
-new IntersectionObserver(([seen]) => { if (!seen.isIntersecting) film.pause(); else if (!stopped) film.play().catch(() => {}); }, { threshold: .35 }).observe(film);
-play.addEventListener("click", () => { stopped = !film.paused; stopped ? film.pause() : film.play(); });
+new IntersectionObserver(seen => { if (seen.at(-1).isIntersecting && !stopped) load(); }, { rootMargin: "100%" }).observe(film);
+new IntersectionObserver(seen => { onScreen = seen.at(-1).isIntersecting; onScreen ? run() : film.pause(); }, { threshold: .35 }).observe(film);
+play.addEventListener("click", () => { stopped = !film.paused; onScreen = true; stopped ? film.pause() : run(); });
 sound.addEventListener("click", () => {
-  film.muted = !film.muted; sound.textContent = film.muted ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", String(!film.muted));
-  if (!film.muted) { stopped = false; film.currentTime = 0; film.play(); }
+  film.muted = !film.muted; hear();
+  if (!film.muted) { stopped = false; onScreen = true; film.currentTime = 0; run(); }
 });
 </script>
 </body>
