@@ -17,6 +17,7 @@
 <script type="module">
 import { Song, Run, FULL } from "./music.mjs"; import { drawRow, mark, INK } from "./sheet.mjs"; import { Horn } from "./sound.mjs"; import { Stage } from "./stage.mjs";
 document.head.append(Object.assign(document.createElement("style"), { textContent: INK }));
+if (navigator.audioSession) navigator.audioSession.type = "playback";      // this is music: an iPhone on silent must still play it, as it does a video
 const keys = [...document.querySelectorAll(".key")], rows = [...document.querySelectorAll("#paper > div")], button = document.getElementById("help"), self = document.getElementById("auto"), stacked = matchMedia("(max-width: 759px), (max-aspect-ratio: 1)"), wide = matchMedia("(min-width: 560px)");
 const song = new Song(Math.random() * 2 ** 31 | 0), run = new Run(song, 0), stage = new Stage(document.querySelector("canvas")), ctx = new AudioContext({ latencyHint: "interactive" }), horn = new Horn(ctx), t0 = performance.now(); let held = 0, help = false, row = -1, bars = 2;
 stage.aim(song.at(0).n); run.tick(0);
@@ -38,7 +39,7 @@ function press(k, down) { if (auto) { if (!down) return; play(false); } const v 
 const wake = () => ctx.state !== "running" && ctx.resume(), CODES = { KeyJ: 0, KeyK: 1, KeyL: 2, Digit1: 0, Digit2: 1, Digit3: 2 };
 addEventListener("keydown", e => { if (!(e.code in CODES) || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); wake(); if (!e.repeat) press(CODES[e.code], true); }); addEventListener("keyup", e => e.code in CODES && press(CODES[e.code], false)); addEventListener("blur", () => keys.forEach((_, i) => press(i, false)));
 keys.forEach((k, i) => { k.onpointerdown = e => { e.preventDefault(); k.setPointerCapture(e.pointerId); wake(); press(i, true); }; k.onpointerup = k.onpointercancel = () => { wake(); press(i, false); }; k.oncontextmenu = e => e.preventDefault(); });
-addEventListener("pointerup", wake); addEventListener("visibilitychange", () => { if (document.hidden) { play(false); horn.stop(); } });
+addEventListener("pointerup", wake); addEventListener("visibilitychange", () => { if (document.hidden) { play(false); horn.stop(); setTimeout(() => document.hidden && ctx.suspend(), 1500); } });
 for (const q of [stacked, wide]) q.onchange = () => draw(true);
 button.onclick = () => { help = !help; button.setAttribute("aria-pressed", help); button.textContent = help ? "Hide fingerings" : "Show fingerings"; draw(true); };
 (function frame() { requestAnimationFrame(frame); const i = run.i, was = run.lock, what = auto ? undefined : run.tick(performance.now() - t0); if (what || was !== run.lock) heard(what, i, held); stage.draw(horn.lead.now); })(); draw(true);
