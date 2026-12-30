@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>mola5 demo: play it in your browser</title>
+<meta name="description" content="Play mola5 in your browser. Three keys, trumpet fingering, and a tune that waits for you.">
+<link rel="canonical" href="https://mola5.com/demo/"><meta property="og:title" content="Play mola5 in your browser"><meta property="og:site_name" content="mola5"><meta property="og:description" content="Three keys, trumpet fingering, and a tune that waits for you."><meta property="og:type" content="website"><meta property="og:url" content="https://mola5.com/demo/"><meta property="og:image" content="https://mola5.com/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mola5dotcom"><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://mola5.com/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500&family=Noto+Music&display=swap" rel="stylesheet"><link rel="stylesheet" href="look.css"></head><body>
+<header><a href="https://mola5.com/">mola5</a><button id="join" type="button">Join waitlist</button></header>
+<main id="stage"><canvas role="img" aria-label="mola5 floating, with its USB-C cable plugged in. It tilts, its keys move and its fingers slide with the notes you play."></canvas></main>
+<section id="music"><div id="paper" role="img" aria-label="Sheet music"><div></div><div></div><div></div></div><p><button id="auto" type="button" aria-pressed="false">Autoplay</button><button id="help" type="button" aria-pressed="false">Show fingerings</button></p></section>
+<div id="keys"><button class="key" type="button" aria-label="Valve 1, key J"><span><b>1</b><small>J</small></span></button><button class="key" type="button" aria-label="Valve 2, key K"><span><b>2</b><small>K</small></span></button><button class="key" type="button" aria-label="Valve 3, key L"><span><b>3</b><small>L</small></span></button></div>
+<dialog id="waitlist" aria-label="Join the waitlist"><button class="shut" type="button" aria-label="Close">Close</button><form novalidate>
+  <p>Plays like a trumpet.<br>Fits in your pocket.</p>
+  <label class="hidden" for="email">Email</label><div class="field"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Email" required aria-describedby="said"><button>Join</button></div>
+  <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="said" id="said" role="status">We’ll let you know when it’s ready.</p>
+</form></dialog>
+<script type="module" src="join.mjs"></script>
+<script type="module">
+import { Song, Run, FULL } from "./music.mjs"; import { drawRow, mark, INK } from "./sheet.mjs"; import { Horn } from "./sound.mjs"; import { Stage } from "./stage.mjs";
+document.head.append(Object.assign(document.createElement("style"), { textContent: INK }));
+const keys = [...document.querySelectorAll(".key")], rows = [...document.querySelectorAll("#paper > div")], button = document.getElementById("help"), self = document.getElementById("auto"), stacked = matchMedia("(max-width: 759px), (max-aspect-ratio: 1)"), wide = matchMedia("(min-width: 560px)");
+const song = new Song(Math.random() * 2 ** 31 | 0), run = new Run(song, 0), stage = new Stage(document.querySelector("canvas")), ctx = new AudioContext({ latencyHint: "interactive" }), horn = new Horn(ctx), t0 = performance.now(); let held = 0, help = false, row = -1, bars = 2;
+stage.aim(song.at(0).n); run.tick(0);
+function draw(force) {
+  if (force) bars = stacked.matches && wide.matches ? 4 : 2; const r = Math.floor(song.at(run.i).gbar / bars); if (force || r !== row) { row = r; rows.forEach((el, k) => el.innerHTML = drawRow(song, (r + k) * bars, bars, { help })); } mark(rows[0], run); const v = song.at(run.i).v; keys.forEach((k, i) => k.classList.toggle("next", help && !!(v >> i & 1)));
+}
+function heard(what, i, v) { const x = song.at(i); if (what === "note") { horn.note(x, run.steady, run.beat); stage.note(x); } if (what === "wrong") { horn.wrong(x, v); stage.aim(x.n); } draw(); }
+// Autoplay: mola5 plays the tune by itself. It breathes a little at the end of every bar, and more at the end of a phrase. Touch a key and the tune is yours again, from the same place.
+const PACE = 600; let auto = false, timer, due = 0;
+const show = v => { held = stage.held = v; keys.forEach((k, i) => k.classList.toggle("on", !!(v >> i & 1))); }, later = (t, f) => { timer = setTimeout(f, t - performance.now()); };
+const length = x => PACE * (x.len + (x.gbar % 16 === 15 && x.spot === x.slur.to ? 1.2 : x.gbar % 4 === 3 && x.spot === x.slur.to ? .35 : x.spot === x.slur.to ? .05 : 0));
+function lead() {      // the tilt and the keys move just before the note, as a player's hands do. Keys the next note shares stay down.
+  const x = song.at(run.i); if (stage.taps(x)) stage.tap(due); later(due - 160, () => { stage.aim(x.n); later(due - 55, () => { show(x.v); later(due, () => sound(x)); }); });
+}
+function sound(x) { const i = run.i, { steady, gaps } = run; run.held = x.v; run.lock = 0; run.on = true; run.hit(performance.now() - t0); run.steady = Math.min(FULL, i ? steady + 1 : 0); run.beat = PACE; run.gaps = [...gaps, PACE].slice(-5); heard("note", i, x.v); due = Math.max(due, performance.now() - 100) + length(x); lead(); }
+function play(on) { if (on === auto) return; auto = on; self.setAttribute("aria-pressed", on); document.body.classList.toggle("auto", on); self.textContent = on ? "Stop" : "Autoplay"; clearTimeout(timer); if (on) { due = performance.now() + 350; horn.ready.then(() => { if (auto) { due = Math.max(due, performance.now() + 150); lead(); } }); } else { show(0); run.held = run.prev = 0; horn.stop(); } }
+self.onclick = () => { wake(); play(!auto); };
+function press(k, down) { if (auto) { if (!down) return; play(false); } const v = down ? held | 1 << k : held & ~(1 << k); if (v === held) return; held = stage.held = v; keys[k].classList.toggle("on", down); const i = run.i, what = run.push(performance.now() - t0, v); if (what) heard(what, i, v); }
+const wake = () => ctx.state !== "running" && ctx.resume(), CODES = { KeyJ: 0, KeyK: 1, KeyL: 2, Digit1: 0, Digit2: 1, Digit3: 2 };
+addEventListener("keydown", e => { if (!(e.code in CODES) || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); wake(); if (!e.repeat) press(CODES[e.code], true); }); addEventListener("keyup", e => e.code in CODES && press(CODES[e.code], false)); addEventListener("blur", () => keys.forEach((_, i) => press(i, false)));
+keys.forEach((k, i) => { k.onpointerdown = e => { e.preventDefault(); k.setPointerCapture(e.pointerId); wake(); press(i, true); }; k.onpointerup = k.onpointercancel = () => { wake(); press(i, false); }; k.oncontextmenu = e => e.preventDefault(); });
+addEventListener("pointerup", wake); addEventListener("visibilitychange", () => { if (document.hidden) { play(false); horn.stop(); } });
+for (const q of [stacked, wide]) q.onchange = () => draw(true);
+button.onclick = () => { help = !help; button.setAttribute("aria-pressed", help); button.textContent = help ? "Hide fingerings" : "Show fingerings"; draw(true); };
+(function frame() { requestAnimationFrame(frame); const i = run.i, was = run.lock, what = auto ? undefined : run.tick(performance.now() - t0); if (what || was !== run.lock) heard(what, i, held); stage.draw(horn.lead.now); })(); draw(true);
+if (location.hostname === "localhost") window.demo = { song, run, stage, horn, press, play };
+</script></body></html>
