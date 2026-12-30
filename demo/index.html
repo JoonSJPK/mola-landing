@@ -3,13 +3,14 @@
 <meta name="description" content="Play mola5 in your browser. Three keys, trumpet fingering, and a tune that waits for you.">
 <link rel="canonical" href="https://mola5.com/demo/"><meta property="og:title" content="Play mola5 in your browser"><meta property="og:site_name" content="mola5"><meta property="og:description" content="Three keys, trumpet fingering, and a tune that waits for you."><meta property="og:type" content="website"><meta property="og:url" content="https://mola5.com/demo/"><meta property="og:image" content="https://mola5.com/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mola5dotcom"><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://mola5.com/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500&family=Noto+Music&display=swap" rel="stylesheet"><link rel="stylesheet" href="look.css"></head><body>
-<header><a href="https://mola5.com/">mola5</a><button id="join" type="button">Join waitlist</button></header>
+<header><a href="https://mola5.com/">mola5</a><button id="join" type="button">Join free waitlist</button></header>
 <main id="stage"><canvas role="img" aria-label="mola5 floating, with its USB-C cable plugged in. It tilts, its keys move and its fingers slide with the notes you play."></canvas></main>
 <section id="music"><div id="paper" role="img" aria-label="Sheet music"><div></div><div></div><div></div></div><p><button id="auto" type="button" aria-pressed="false">Autoplay</button><button id="help" type="button" aria-pressed="false">Show fingerings</button></p></section>
 <div id="keys"><button class="key" type="button" aria-label="Valve 1, key J"><span><b>1</b><small>J</small></span></button><button class="key" type="button" aria-label="Valve 2, key K"><span><b>2</b><small>K</small></span></button><button class="key" type="button" aria-label="Valve 3, key L"><span><b>3</b><small>L</small></span></button></div>
 <dialog id="waitlist" aria-label="Join the waitlist"><button class="shut" type="button" aria-label="Close">Close</button><form novalidate>
-  <p>Plays like a trumpet.<br>Fits in your pocket.</p>
-  <label class="hidden" for="email">Email</label><div class="field"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Email" required aria-describedby="said"><button>Join</button></div>
+  <p>Plays like a trumpet.<br>Fits in your pocket.<br>$179.99</p>
+  <p class="free"><strong>The waitlist is free.</strong> No card, no payment.</p>
+  <label class="hidden" for="email">Email</label><div class="field"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Email" required aria-describedby="said"><button>Join free</button></div>
   <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="said" id="said" role="status">We’ll let you know when it’s ready.</p>
 </form></dialog>

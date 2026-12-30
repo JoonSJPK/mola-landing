@@ -16,6 +16,6 @@ form.addEventListener("submit", async e => {
       if (answer.ok) break; if (answer.error !== "busy" || !left) throw new Error(answer.error);
       await new Promise(done => setTimeout(done, (4 - left) * 1500 + Math.random() * 1500));
     }
-    form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list.</p>'; form.firstChild.focus(); open.textContent = "You’re on the list"; open.disabled = true;
+    form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list. It’s free, so there’s nothing to pay.</p>'; form.firstChild.focus(); open.textContent = "You’re on the list"; open.disabled = true;
   } catch (problem) { send.disabled = false; say(problem.message === "email" ? "That email doesn’t look right." : "That didn’t go through. Please try again.", true); }
 });
