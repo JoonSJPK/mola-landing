@@ -37,28 +37,29 @@ export class Horn {
     const bus = (dry, send) => { const g = gain(1); g.connect(gain(dry, limit)); g.connect(gain(send, pre)); return g; };
     this.lead = new Trumpet(ctx, bus(2.7, 1.1), { ...how, tell: true }); this.second = new Trumpet(ctx, bus(.62, .5), { pan: -.35, start: .4 }); this.keys = bus(.62, .4);
     this.breath = gain(0, bus(.95, .85)); this.low = gain(0, this.breath); this.inner = gain(0, this.breath); this.top = gain(0, this.breath); this.full = gain(0, this.breath);
-    this.cello = new Strings(ctx, this.low, .3); this.pads = [.35, .15, -.15, -.35].map(p => new Strings(ctx, this.inner, p)); this.violin = new Strings(ctx, this.top, -.3, .35); this.above = new Strings(ctx, this.full, -.2, .3); this.under = new Strings(ctx, gain(.8, this.full), .3, .3); this.band = new Band();
+    this.cello = new Strings(ctx, this.low, .3); this.pads = [.35, .15, -.15, -.35].map(p => new Strings(ctx, this.inner, p)); this.violin = new Strings(ctx, this.top, -.3, .35); this.above = new Strings(ctx, this.full, -.2, .3); this.under = new Strings(ctx, gain(.8, this.full), .3, .3); this.band = new Band(); this.ringing = new Set();
     this.ready = Promise.all([files, ctx.audioWorklet.addModule(new URL("breath.mjs", import.meta.url))]).then(([all]) => Promise.all(Object.entries(all).map(async ([k, list]) => [k, await Promise.all(list.map(async z => ({ ...z, buffer: await ctx.decodeAudioData(z.bytes.slice(0)) })))]))).then(Object.fromEntries).then(z => { this.lead.load(z.tpt); this.second.load(z.hrn); this.piano = z.pno; this.cello.zones = this.under.zones = z.vc; this.pads.forEach((p, i) => p.zones = i < 3 ? z.va : z.vn); this.violin.zones = this.above.zones = z.vn; });
   }
   fresh() { this.band = new Band(); }      // a new tune starts the parts from the same place, for everyone listening
-  key(n, level, t = this.ctx.currentTime) { if (!this.piano) return; const { ctx } = this, z = nearest(this.piano, n - 2), s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = z.buffer; s.playbackRate.value = 2 ** ((n - 2 - z.note) / 12); g.gain.value = level; p.pan.value = clamp((n - 64) / 50, -.4, .4); s.connect(g).connect(p).connect(this.keys); s.start(t); }
+  key(n, level, t = this.ctx.currentTime) { if (!this.piano) return; const { ctx } = this, z = nearest(this.piano, n - 2), s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = z.buffer; s.playbackRate.value = 2 ** ((n - 2 - z.note) / 12); g.gain.value = level; p.pan.value = clamp((n - 64) / 50, -.4, .4); s.connect(g).connect(p).connect(this.keys); s.start(t); this.ringing.add(g.gain); s.onended = () => this.ringing.delete(g.gain); }
+  damp(t, slow = .18) { for (const g of this.ringing) { g.cancelScheduledValues(this.ctx.currentTime); g.setTargetAtTime(0, t, slow); } const g = this.breath.gain; g.setTargetAtTime(0, t, slow); }      // the piano's pedal comes up and the strings let go
   // the tune picks the partial (automatic tilt), the valves decide the note that comes out
   note(x, steady = 0, beat = 400) {
-    const t = this.ctx.currentTime, s = beat / 1000, level = v => v ** 1.7 * (x.lean ? 1.08 : 1); this.lead.play(x.n, level(x.loud), 5 + x.len * s, { tongue: x.again || x.spot === x.slur.from, toward: level(x.toward), beat: Math.min(x.len * s, 4), long: x.len > 1 });      // held until you play the next one
-    this.later?.forEach(clearTimeout); this.beneath(x.beats[0], x, steady, s); this.later = x.beats.slice(1).map((b, k) => setTimeout(() => this.beneath(b, x, steady, s), (k + 1) * beat));      // under a long note the orchestra keeps moving, beat by beat
+    const t = this.ctx.currentTime, s = Math.min(beat / 1000, 1.2), hold = Math.max(x.len * s, .45) + clamp(.6 * s, .35, .7), level = v => v ** 1.7 * (x.lean ? 1.08 : 1); this.end = t + hold; this.lead.play(x.n, level(x.loud), hold, { tongue: x.again || x.spot === x.slur.from, toward: level(x.toward), beat: Math.min(x.len * s, 4), long: x.len > 1 });      // each note lasts as long as it is written, and a little more so that the next one can join it. If no next one comes, you have stopped, and everybody stops with you.
+    this.later?.forEach(clearTimeout); this.beneath(x.beats[0], x, steady, s); this.later = x.beats.slice(1).map((b, k) => setTimeout(() => this.beneath(b, x, steady, s), (k + 1) * s * 1000));      // under a long note the orchestra keeps moving, beat by beat
   }
   beneath(b, x, steady, s) {
-    const t = this.ctx.currentTime, [low, horn, strings, violins, full] = [0, 1, 2, 3, 4].map(k => part(steady, k)), p = this.band.next(b), hold = clamp(s * 6, 3, 5), peak = clamp((b.arc - .7) / .25, 0, 1), swell = 1.15 * b.arc ** 1.3;
-    this.key(p.arp[0], .05 + .26 * b.arc); if (s < 1.6) this.key(p.arp[1], (.02 + .2 * b.arc) * (.4 + .6 * low), t + s / 2);      // a flowing piano: the second note of each pair falls halfway to where you are likely to play next
+    const t = this.ctx.currentTime, [low, horn, strings, violins, full] = [0, 1, 2, 3, 4].map(k => part(steady, k)), p = this.band.next(b), hold = Math.max(.1, this.end - t), peak = clamp((b.arc - .7) / .25, 0, 1), swell = 1.15 * b.arc ** 1.3;
+    this.key(p.arp[0], .05 + .26 * b.arc); this.key(p.arp[1], (.02 + .2 * b.arc) * (.4 + .6 * low), t + s / 2);      // a flowing piano: the second note of each pair falls halfway to where you are likely to play next
     if (p.bass !== null) { this.key(p.bass, .3 + .15 * b.arc); if (full) this.key(p.bass + 12, .2 * full * b.arc); }
     if (p.bass !== null) this.cello.to(p.bass, .12); if (p.pads) p.pads.forEach((n, i) => this.pads[i].to(n, .2)); if (p.high !== null) this.violin.to(p.high, p.held ? .1 : .14);
     if (horn) this.second.play(p.second, horn * (.45 + .4 * b.arc), hold);
     this.above.to(x.n + 12, .07); this.under.to(x.n - 12, .08);      // at the peak the whole section takes up your tune, an octave above and an octave below you
     for (const [g, v] of [[this.low, (.2 + .3 * low) * swell], [this.inner, (.05 + .25 * strings) * swell], [this.top, .36 * violins * swell], [this.full, .4 * full * peak]]) g.gain.setTargetAtTime(v, t, .3);
-    const g = this.breath.gain; g.cancelScheduledValues(t); g.setTargetAtTime(1, t, .25); g.setTargetAtTime(0, t + hold, .9);      // the strings let go when you stop
+    const g = this.breath.gain; g.cancelScheduledValues(t); g.setTargetAtTime(1, t, .25); this.damp(this.end);
   }
-  wrong(x, held) { this.later?.forEach(clearTimeout); this.lead.play(OPEN[partial(x.n)] - DROP[held], .4, 1.2); this.second.stop(.05); }
-  stop() { this.later?.forEach(clearTimeout); this.lead.stop(.4); this.second.stop(.5); const t = this.ctx.currentTime; this.breath.gain.cancelScheduledValues(t); this.breath.gain.setTargetAtTime(0, t, .8); }
+  wrong(x, held) { this.later?.forEach(clearTimeout); this.lead.play(OPEN[partial(x.n)] - DROP[held], .4, .7); this.second.stop(.05); }
+  stop() { this.later?.forEach(clearTimeout); this.lead.stop(.1); this.second.stop(.1); const t = this.ctx.currentTime; this.breath.gain.cancelScheduledValues(t); this.damp(t, .12); }
   // When your turn is over the orchestra brings you home: F major, F minor, then C, with the top note held back and falling into place last. It grows with how steadily you played.
   finale(steady = 0) {
     const t = this.ctx.currentTime + .05, big = .55 + .45 * part(steady, 3), k = shift(this.band.key ?? 0), b = this.breath.gain; this.lead.stop(.5);

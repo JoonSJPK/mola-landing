@@ -26,7 +26,7 @@ class Breath extends AudioWorkletProcessor {
       const ease = (v, to, tc) => v + (to - v) * (1 - Math.exp(-dt / tc)), age = t - this.tg, late = t - this.hold;
       this.pitch = this.from + (this.to - this.from) * smooth(age / (this.glide + .0008 * this.size)); this.want = this.base + (this.toward - this.base) * Math.max(0, Math.min(1, age / this.beat)); this.loud = ease(this.loud, this.want, .06);      // a hairpin keeps growing or fading while a note is held
      
-      this.gate = this.off ? ease(this.gate, 0, this.slow) : late < 0 ? ease(this.gate, 1, .02) : late < 3.5 ? ease(this.gate, .5, 1.6) : ease(this.gate, 0, .45); const amp = this.gate * this.loud * (1 + .5 * this.wave), top = this.voices.length - 1;
+      this.gate = this.off ? ease(this.gate, 0, this.slow) : late < 0 ? ease(this.gate, 1, .02) : ease(this.gate, 0, .11); const amp = this.gate * this.loud * (1 + .5 * this.wave), top = this.voices.length - 1;
       // Every note keeps its own real beginning, which is what makes it sound like a trumpet. The note before it goes on underneath, in step, until the new one has fully spoken.
       const now = this.voices[top], risen = now.z.rise[Math.min(now.z.rise.length - 1, Math.max(0, now.h.p / HOP | 0))]; let sway = 0, all = 0; this.voices.forEach((v, i) => { v.w = i === top ? ease(v.w, 1, .003) : Math.min(v.w, ease(v.w, v.was * Math.max(0, 1 - risen) * this.join, .004)); all += v.w; }); this.voices.forEach(v => { sway += v.w / all * Math.max(.955, Math.min(1.045, this.rate(v.z, v.h.p) * sampleRate / v.z.hz)); });      // the player's own small wavering
       // Only half and whole notes sing: vibrato opens after the note has settled, and stops when the next one begins.
