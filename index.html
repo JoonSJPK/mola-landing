@@ -62,7 +62,7 @@ section { position: relative }
 .film { margin-top: clamp(60px, 14vh, 170px) }
 .film video { aspect-ratio: 16 / 9; background: var(--paper) }
 .film video.tall { aspect-ratio: 4 / 5 }
-.controls { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.6em }
+.controls { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.6em; color: #fff }
 .controls button { height: auto; padding: .4em 0; font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer }
 .controls button:hover { text-decoration-thickness: 2px }
 .close { margin-top: clamp(90px, 20vh, 240px) }
@@ -93,7 +93,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .join { position: relative; left: auto; bottom: auto; width: 100%; margin-top: auto; padding-top: 14px }
   form { margin-top: 1em }
   .film { margin-top: 40px }
-  .controls { position: static; padding: .8rem var(--edge) 0 }
+  .controls { position: static; color: inherit; padding: .8rem var(--edge) 0 }
   .close img { width: 150%; max-width: none; margin-left: -46% }
   .close { overflow: clip }
   .inside { grid-template-columns: 1fr; gap: 56px }
@@ -121,7 +121,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   </div>
 
   <section class="film" id="film" aria-label="Film">
-    <video src="film.mp4" poster="img/film.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="A silver trumpet turns into the mola5, which is played, taken apart and put back together. Captions: Touch to play. Keys change the note. Tilt to go higher or lower. Slide a finger for volume. Add a finger for vibrato. Music anywhere."></video>
+    <video src="film.mp4" poster="img/film.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="A silver trumpet appears in the dark, then the mola5. Its keys move together with the trumpet's valves, a finger slides across the touchpad, and the mola5 comes apart to show the board inside. It ends on mola5.com, join the waitlist."></video>
     <div class="controls"><button type="button" id="sound" aria-pressed="false">Sound on</button><button type="button" id="play">Play</button></div>
   </section>
 
