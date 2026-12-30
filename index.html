@@ -60,12 +60,12 @@ input, button { font: inherit; font-size: 1.0625rem; color: inherit; background:
 /* the rest is pictures */
 section { position: relative }
 .film { margin-top: clamp(60px, 14vh, 170px) }
-.film video { aspect-ratio: 16 / 9; background: var(--paper) }
+.film video { display: block; aspect-ratio: 16 / 9; background: var(--paper) }
 .film video.tall { aspect-ratio: 4 / 5 }
 .controls { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.6em; color: #fff }
 .controls button { height: auto; padding: .4em 0; font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer }
 .controls button:hover { text-decoration-thickness: 2px }
-.close { margin-top: clamp(90px, 20vh, 240px) }
+.close { margin-top: -1px }  /* the picture meets the film; the pixel hides a hairline on phones */
 .inside { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; padding: clamp(90px, 20vh, 240px) var(--edge) }
 .inside ul { list-style: none; font-size: clamp(1.6rem, 1rem + 2.1vw, 3rem); line-height: 1.32; letter-spacing: -.015em }
 .inside img { max-width: 40rem; justify-self: center }
@@ -93,7 +93,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .join { position: relative; left: auto; bottom: auto; width: 100%; margin-top: auto; padding-top: 14px }
   form { margin-top: 1em }
   .film { margin-top: 40px }
-  .controls { position: static; color: inherit; padding: .8rem var(--edge) 0 }
+  .controls { bottom: .6rem }
   .close img { width: 150%; max-width: none; margin-left: -46% }
   .close { overflow: clip }
   .inside { grid-template-columns: 1fr; gap: 56px }
