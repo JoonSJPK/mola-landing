@@ -55,6 +55,7 @@ input, button { font: inherit; font-size: 1.0625rem; color: inherit; background:
 .said { min-height: 1.5em; margin-top: .75em; font-size: .9375rem; color: var(--quiet) }
 .said[data-is="bad"], .done { color: var(--ink) }
 .done:focus { outline: none }
+.tell { margin-top: 1em; background: var(--ink); color: var(--paper); padding: 0 1.25em; font-weight: 500; cursor: pointer }
 .trap { position: absolute; left: -9999px }
 
 /* the rest is pictures */
@@ -65,7 +66,10 @@ section { position: relative }
 .controls { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.6em; color: #fff }
 .controls button { height: auto; padding: .4em 0; font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer }
 .controls button:hover { text-decoration-thickness: 2px }
-.close { margin-top: -1px }  /* the picture meets the film; the pixel hides a hairline on phones */
+.how { margin-top: -1px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6em 4vw; padding: clamp(36px, 7vh, 80px) var(--edge) clamp(56px, 11vh, 120px); background: #000; color: #fff }  /* carries on the black of the film; the pixel hides a hairline on phones */
+.how p { max-width: 22em; text-wrap: pretty }
+.how strong { display: block; font-weight: 500; font-size: clamp(1.6rem, 1rem + 2.1vw, 3rem); line-height: 1.32; letter-spacing: -.015em }
+.close { margin-top: -1px }
 .inside { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; padding: clamp(90px, 20vh, 240px) var(--edge) }
 .inside ul { list-style: none; font-size: clamp(1.6rem, 1rem + 2.1vw, 3rem); line-height: 1.32; letter-spacing: -.015em }
 .inside img { max-width: 40rem; justify-self: center }
@@ -96,6 +100,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .controls { bottom: .6rem }
   .close img { width: 150%; max-width: none; margin-left: -46% }
   .close { overflow: clip }
+  .how { grid-template-columns: 1fr }
   .inside { grid-template-columns: 1fr; gap: 56px }
   .inside img { order: -1; width: 92% }
   .about div { grid-template-columns: 1fr }
@@ -110,12 +115,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
     <h1 class="name"><span class="hidden">mola5</span><svg viewBox="0 -2.2116 16.8806 4.4232" style="transform:none" aria-hidden="true"><path fill-rule="evenodd" d="M0.897 -0.196L0.847 -0.192L0.806 -0.184L0.767 -0.171L0.730 -0.153L0.696 -0.130L0.665 -0.103L0.637 -0.072L0.615 -0.037L0.596 -0.000L0.583 0.039L0.575 0.079L0.572 0.130L0.572 1.926L0.000 1.926L0.000 0.120L0.011 -0.014L0.036 -0.127L0.061 -0.202L0.110 -0.307L0.172 -0.405L0.195 -0.434L0.274 -0.520L0.363 -0.595L0.460 -0.657L0.531 -0.692L0.640 -0.732L0.753 -0.757L0.888 -0.767L3.295 -0.767L3.392 -0.761L3.506 -0.741L3.617 -0.706L3.722 -0.657L3.755 -0.638L3.850 -0.572L3.935 -0.494L4.010 -0.405L4.054 -0.339L4.107 -0.236L4.122 -0.202L4.156 -0.091L4.172 -0.014L4.182 0.120L4.182 1.926L3.611 1.926L3.611 0.130L3.607 0.079L3.600 0.039L3.586 -0.000L3.568 -0.037L3.545 -0.072L3.518 -0.103L3.487 -0.130L3.453 -0.153L3.416 -0.171L3.377 -0.184L3.336 -0.192L3.286 -0.196L2.377 -0.196L2.377 1.926L1.805 1.926L1.805 -0.196ZM4.790 0.023L4.810 -0.091L4.845 -0.202L4.860 -0.236L4.913 -0.339L4.980 -0.434L5.058 -0.520L5.117 -0.572L5.212 -0.638L5.315 -0.692L5.424 -0.732L5.460 -0.741L5.575 -0.761L5.672 -0.767L6.894 -0.767L7.010 -0.757L7.123 -0.732L7.232 -0.692L7.335 -0.638L7.401 -0.595L7.490 -0.520L7.568 -0.434L7.635 -0.339L7.688 -0.236L7.702 -0.202L7.737 -0.091L7.758 0.023L7.763 0.120L7.763 1.324L7.758 1.421L7.737 1.536L7.702 1.646L7.688 1.681L7.635 1.784L7.568 1.879L7.490 1.964L7.431 2.016L7.335 2.083L7.232 2.136L7.123 2.176L7.010 2.201L6.973 2.206L6.876 2.212L5.672 2.212L5.575 2.206L5.460 2.186L5.350 2.151L5.315 2.136L5.212 2.083L5.117 2.016L5.058 1.964L4.980 1.879L4.957 1.849L4.913 1.784L4.860 1.681L4.845 1.646L4.810 1.536L4.790 1.421L4.784 1.324L4.784 0.120ZM5.381 1.445L5.399 1.482L5.422 1.516L5.449 1.547L5.480 1.574L5.514 1.597L5.551 1.615L5.590 1.629L5.631 1.637L5.681 1.640L6.866 1.640L6.917 1.637L6.957 1.629L6.996 1.615L7.033 1.597L7.068 1.574L7.099 1.547L7.126 1.516L7.149 1.482L7.167 1.445L7.180 1.406L7.188 1.365L7.192 1.315L7.192 0.130L7.188 0.079L7.180 0.039L7.167 -0.000L7.149 -0.037L7.126 -0.072L7.099 -0.103L7.068 -0.130L7.033 -0.153L6.996 -0.171L6.957 -0.184L6.917 -0.192L6.866 -0.196L5.681 -0.196L5.631 -0.192L5.590 -0.184L5.551 -0.171L5.514 -0.153L5.480 -0.130L5.449 -0.103L5.422 -0.072L5.399 -0.037L5.381 -0.000L5.367 0.039L5.359 0.079L5.356 0.130L5.356 1.315L5.359 1.365L5.367 1.406ZM8.951 1.587L8.968 1.609L8.990 1.625L9.029 1.638L9.433 1.640L9.433 2.212L9.042 2.212L8.972 2.208L8.885 2.193L8.849 2.183L8.800 2.167L8.720 2.130L8.688 2.111L8.616 2.060L8.551 2.000L8.494 1.931L8.466 1.889L8.424 1.811L8.394 1.728L8.384 1.692L8.369 1.604L8.365 1.535L8.365 -2.212L8.937 -2.212L8.937 1.525L8.941 1.562ZM12.547 -0.757L12.660 -0.732L12.769 -0.692L12.872 -0.638L12.937 -0.595L13.026 -0.520L13.105 -0.434L13.127 -0.405L13.190 -0.307L13.239 -0.202L13.274 -0.091L13.294 0.023L13.300 0.120L13.299 1.343L13.289 1.458L13.264 1.572L13.225 1.681L13.171 1.784L13.105 1.879L13.026 1.964L12.937 2.039L12.872 2.083L12.769 2.136L12.660 2.176L12.547 2.201L12.509 2.206L12.412 2.212L11.209 2.212L11.111 2.206L10.997 2.186L10.886 2.151L10.852 2.136L10.749 2.083L10.654 2.016L10.568 1.938L10.494 1.849L10.450 1.784L10.431 1.751L10.382 1.646L10.347 1.536L10.327 1.421L10.321 1.324L10.332 1.190L10.347 1.112L10.382 1.002L10.431 0.897L10.450 0.864L10.516 0.769L10.595 0.683L10.654 0.632L10.749 0.565L10.852 0.512L10.961 0.472L11.074 0.447L11.111 0.442L11.209 0.436L12.728 0.436L12.728 0.130L12.725 0.079L12.717 0.039L12.704 -0.000L12.685 -0.037L12.662 -0.072L12.635 -0.103L12.604 -0.130L12.570 -0.153L12.533 -0.171L12.494 -0.184L12.453 -0.192L12.403 -0.196L10.607 -0.196L10.607 -0.767L12.412 -0.767ZM11.127 1.019L11.088 1.033L11.051 1.051L11.017 1.074L10.986 1.101L10.959 1.132L10.936 1.166L10.917 1.203L10.904 1.242L10.896 1.283L10.893 1.324L10.896 1.365L10.904 1.406L10.917 1.445L10.936 1.482L10.959 1.516L10.986 1.547L11.017 1.574L11.051 1.597L11.088 1.615L11.127 1.629L11.168 1.637L11.218 1.640L12.403 1.640L12.453 1.637L12.494 1.629L12.533 1.615L12.570 1.597L12.604 1.574L12.635 1.547L12.662 1.516L12.685 1.482L12.704 1.445L12.717 1.406L12.725 1.365L12.728 1.315L12.728 1.008L11.218 1.008L11.168 1.011ZM16.012 -0.586L16.127 -0.576L16.241 -0.551L16.350 -0.511L16.420 -0.477L16.518 -0.414L16.607 -0.340L16.633 -0.313L16.708 -0.224L16.752 -0.159L16.805 -0.056L16.845 0.053L16.870 0.167L16.881 0.301L16.880 1.343L16.870 1.458L16.845 1.572L16.805 1.681L16.752 1.784L16.708 1.849L16.633 1.938L16.548 2.016L16.518 2.039L16.420 2.102L16.350 2.136L16.241 2.176L16.127 2.201L15.993 2.212L14.188 2.212L14.188 1.640L15.984 1.640L16.034 1.637L16.075 1.629L16.114 1.615L16.151 1.597L16.185 1.574L16.216 1.547L16.243 1.516L16.266 1.482L16.284 1.445L16.298 1.406L16.306 1.365L16.309 1.315L16.309 0.310L16.306 0.260L16.298 0.219L16.284 0.180L16.266 0.143L16.243 0.109L16.216 0.078L16.185 0.051L16.151 0.028L16.114 0.010L16.075 -0.004L16.034 -0.012L15.984 -0.015L14.188 -0.015L14.132 -0.021L14.078 -0.037L14.029 -0.063L13.985 -0.099L13.950 -0.142L13.924 -0.192L13.907 -0.245L13.902 -0.301L13.902 -1.926L13.903 -1.954L13.914 -2.009L13.935 -2.061L13.950 -2.085L13.967 -2.107L14.006 -2.147L14.053 -2.178L14.105 -2.199L14.132 -2.206L14.188 -2.212L16.595 -2.212L16.595 -1.640L14.473 -1.640L14.473 -0.587Z"/></svg></h1>
     <img class="product" src="img/hero-1400.webp" srcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" sizes="(max-width: 760px) 108vw, (max-aspect-ratio: 1/1) 108vw, 64vw" width="1968" height="1715" style="--shape:1968/1715" fetchpriority="high" alt="The mola5 from above: a small black case with a touchpad on the left and three white keys on the right.">
     <div class="join" id="waitlist">
-      <p>Music anywhere.<br>Join the waitlist.</p>
+      <p>Plays like a trumpet.<br>Fits in your pocket.</p>
       <form novalidate>
         <label class="hidden" for="email">Email</label>
         <div class="field"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Email" required aria-describedby="said"><button>Join</button></div>
         <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <p class="said" id="said" role="status">We’ll let you know when it’s ready.</p>
+        <p class="said" id="said" role="status">I’m one person making this. I’ll email you when it’s ready.</p>
       </form>
     </div>
   </div>
@@ -123,6 +128,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   <section class="film" id="film" aria-label="Film">
     <video src="film.mp4" poster="img/film.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="A silver trumpet appears in the dark, then the mola5. Its keys move together with the trumpet's valves, a finger slides across the touchpad, and the mola5 comes apart to show the board inside. It ends on mola5.com, join the waitlist."></video>
     <div class="controls"><button type="button" id="sound" aria-pressed="false">Sound on</button><button type="button" id="play">Play</button></div>
+  </section>
+
+  <section class="how" aria-label="How to play it">
+    <p><strong>Press.</strong> Three keys change the note, with trumpet fingering.</p>
+    <p><strong>Tilt.</strong> Go higher or lower. A small click tells you which partial you’re on.</p>
+    <p><strong>Touch.</strong> Slide a finger for volume. Add a second for vibrato.</p>
   </section>
 
   <section class="close">
@@ -141,7 +152,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
     <div><h2>Do you blow into it?</h2><p>No. There’s no mouthpiece. Trumpet players use their lips to reach higher and lower notes, and mola5 uses tilt.</p></div>
     <div><h2>What makes the sound?</h2><p>Your phone, tablet, computer or synth. mola5 plugs in by USB-C and plays the sounds you already have.</p></div>
     <div><h2>Do I need to know the trumpet?</h2><p>No. If you do, you already know the fingering.</p></div>
-    <div><h2>When can I get one?</h2><p>Join the <a href="#waitlist">waitlist</a> and we’ll email you when it’s ready.</p></div>
+    <div><h2>When can I get one?</h2><p>Join the <a href="#waitlist">waitlist</a> and I’ll email you when it’s ready.</p></div>
+    <div><h2>Who makes it?</h2><p>One person. If you have a question, write to me at <a href="mailto:hello@mola5.com">hello@mola5.com</a>.</p></div>
   </section>
 </main>
 <footer><a href="#waitlist" id="again">Join the waitlist</a><a href="mailto:hello@mola5.com">hello@mola5.com</a><a href="https://x.com/mola5dotcom">@mola5dotcom</a></footer>
@@ -170,18 +182,25 @@ form.addEventListener("submit", async e => {
       if (answer.error !== "busy" || !left) throw new Error(answer.error);
       await new Promise(done => setTimeout(done, (4 - left) * 1500 + Math.random() * 1500));
     }
-    form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list.</p>'; form.firstChild.focus({ preventScroll: true });
+    form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list.<br>Know someone who’d love one?</p><button type="button" class="tell">Send it to a friend</button>'; form.firstChild.focus({ preventScroll: true });
+    form.lastChild.addEventListener("click", tell);
   } catch (problem) {
     send.disabled = false; say(problem.message === "email" ? "That email doesn’t look right." : "That didn’t go through. Please try again.", "bad");
   }
 });
+// After joining: opens the phone's own share sheet, or copies the link where there isn't one. ?b5d2 is "Sent by a friend" in the sheet's Links tab.
+const tell = async e => {
+  const button = e.currentTarget, url = "https://mola5.com/?b5d2", text = "It plays like a trumpet and fits in your pocket.";
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) return navigator.share({ title: "mola5", text, url }).catch(() => {});
+  try { await navigator.clipboard.writeText(`${text} ${url}`); button.textContent = "Link copied"; } catch { button.textContent = "mola5.com/?b5d2"; }
+};
 document.getElementById("again").addEventListener("click", () => setTimeout(() => document.getElementById("email")?.focus({ preventScroll: true }), 700));
 
 // The film plays without sound, over and over, while it is on screen; with reduced motion it waits for Play.
 // The host only sends whole files, and a browser cannot jump back to the start of a film that arrives that way. So the film is fetched first and played from memory.
 const film = document.querySelector("video"), sound = document.getElementById("sound"), play = document.getElementById("play");
 let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches, onScreen = false, loading;
-// Phones get the 4:5 film, whose captions are big enough to read there.
+// Phones get the 4:5 film, which fills more of a tall screen.
 const phone = matchMedia("(max-width: 760px)");
 const pick = () => { const name = phone.matches ? "film-tall" : "film"; film.classList.toggle("tall", phone.matches); film.poster = `img/${name}.jpg`; film.src = `${name}.mp4`; loading = undefined; };
 if (phone.matches) pick();
