@@ -22,7 +22,7 @@ const keys = [...document.querySelectorAll(".key")], rows = [...document.querySe
 const song = new Song(Math.random() * 2 ** 31 | 0), run = new Run(song, 0), stage = new Stage(document.querySelector("canvas")), ctx = new AudioContext({ latencyHint: "interactive" }), horn = new Horn(ctx), t0 = performance.now(); let held = 0, help = false, row = -1, bars = 2;
 stage.aim(song.at(0).n); run.tick(0);
 function draw(force) {
-  if (force) bars = stacked.matches && wide.matches ? 4 : 2; const r = Math.floor(song.at(run.i).gbar / bars); if (force || r !== row) { row = r; rows.forEach((el, k) => el.innerHTML = drawRow(song, (r + k) * bars, bars, { help })); } mark(rows[0], run); const v = song.at(run.i).v; keys.forEach((k, i) => k.classList.toggle("next", help && !!(v >> i & 1)));
+  if (force) bars = stacked.matches && wide.matches ? 4 : 2; const r = Math.floor(song.at(run.i).gbar / bars); if (force || r !== row) { row = r; rows.forEach((el, k) => el.innerHTML = drawRow(song, (r + k) * bars, bars, { help, tempo: k ? 0 : 60000 / PACE })); } mark(rows[0], run); const v = song.at(run.i).v; keys.forEach((k, i) => k.classList.toggle("next", help && !!(v >> i & 1)));
 }
 function heard(what, i, v) { const x = song.at(i); if (what === "note") { horn.note(x, run.steady, run.beat); stage.note(x); } if (what === "wrong") { horn.wrong(x, v); stage.aim(x.n); } draw(); }
 // Autoplay: mola5 plays the tune by itself. It breathes a little at the end of every bar, and more at the end of a phrase. Touch a key and the tune is yours again, from the same place.
