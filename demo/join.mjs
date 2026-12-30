@@ -10,7 +10,7 @@ form.addEventListener("submit", async e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) { email.setAttribute("aria-invalid", "true"); say("That email doesn’t look right.", true); return email.focus(); }
   email.removeAttribute("aria-invalid"); send.disabled = true; say("Joining…");
   try {
-    const body = new URLSearchParams({ email: address, website: form.website.value, from });
+    const body = new URLSearchParams({ email: address, website: form.website.value, from, price: "179.99" });
     for (let left = 3; ; left--) {      // the sheet can be busy for a moment; it never adds the same email twice
       const answer = await fetch(WAITLIST, { method: "POST", body }).then(r => r.json()).catch(() => ({ error: "busy" }));
       if (answer.ok) break; if (answer.error !== "busy" || !left) throw new Error(answer.error);

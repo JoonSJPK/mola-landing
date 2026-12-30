@@ -196,7 +196,7 @@ form.addEventListener("submit", async e => {
   if (!WAITLIST) return say("The waitlist isn’t open yet. Please try again soon.", "bad");
   send.disabled = true; say("Joining…");
   try {
-    const body = new URLSearchParams({ email: address, website: form.website.value, from });
+    const body = new URLSearchParams({ email: address, website: form.website.value, from, price: "179.99" });      // the price this page shows; the sheet marks them "Seen price"
     for (let left = 3; ; left--) {      // when many people join at once the sheet can be busy, so wait a moment and try again; it never adds the same email twice
       const answer = await fetch(WAITLIST, { method: "POST", body }).then(r => r.json()).catch(() => ({ error: "busy" }));
       if (answer.ok) break;
