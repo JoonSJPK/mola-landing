@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mola5</title>
-<meta name="description" content="Music anywhere.">
-<meta property="og:title" content="mola5">
-<meta property="og:description" content="Music anywhere.">
+<title>mola5: a MIDI controller that plays like a trumpet</title>
+<meta name="description" content="Three keys change the note, tilt goes higher or lower, and a touchpad controls volume and vibrato. A MIDI controller with range and expression that fits in your pocket.">
+<link rel="canonical" href="https://mola5.com/">
+<meta property="og:title" content="mola5: a MIDI controller that plays like a trumpet">
+<meta property="og:site_name" content="mola5">
+<meta property="og:description" content="Three keys change the note, tilt goes higher or lower, and a touchpad controls volume and vibrato. A MIDI controller with range and expression that fits in your pocket.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mola5.com/">
 <meta property="og:image" content="https://mola5.com/img/share.jpg">
@@ -18,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mola5.com/#site","name":"mola5","alternateName":["MOLA5","mola5.com"],"url":"https://mola5.com/","publisher":{"@id":"https://mola5.com/#maker"}},{"@type":"Organization","@id":"https://mola5.com/#maker","name":"mola5","url":"https://mola5.com/","logo":"https://mola5.com/img/share.jpg","email":"mola5dotcom@gmail.com","description":"Maker of mola5, a MIDI controller that plays like a trumpet.","sameAs":["https://www.youtube.com/@mola5dotcom","https://www.instagram.com/mola5dotcom","https://www.tiktok.com/@mola5dotcom","https://x.com/mola5dotcom"]}]}</script>
 <style>
 :root { --ink: #0a0a0b; --quiet: #6b6b6f; --paper: #fff; --edge: clamp(22px, 6.4vw, 124px); --text: clamp(1.125rem, .95rem + .55vw, 1.5rem) }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 }
@@ -65,13 +68,19 @@ section { position: relative }
 .inside { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; padding: clamp(90px, 20vh, 240px) var(--edge) }
 .inside ul { list-style: none; font-size: clamp(1.6rem, 1rem + 2.1vw, 3rem); line-height: 1.32; letter-spacing: -.015em }
 .inside img { max-width: 40rem; justify-self: center }
+.about { padding: 0 var(--edge) clamp(90px, 20vh, 240px) }
+.about div { display: grid; grid-template-columns: 1fr 1fr; gap: .4em 6vw; padding: 1.5em 0; border-top: 1px solid var(--ink) }
+.about div:last-child { border-bottom: 1px solid var(--ink) }
+.about h2 { font: inherit; font-weight: 500 }
+.about p { max-width: 34em; text-wrap: pretty }
+.guides { flex-wrap: wrap; gap: .5em 1.9em; padding: 0 var(--edge) clamp(32px, 6vh, 64px); color: var(--quiet) }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .7em 2em; padding: 0 var(--edge) clamp(32px, 6vh, 64px) }
 
 /* one movement when the page opens: the product slides in under the name */
 @media (prefers-reduced-motion: no-preference) {
   .product { animation: arrive 1.5s cubic-bezier(.16, .84, .24, 1) both }
   .name { animation: show .5s ease both }
-  .join, nav { animation: show .8s .75s ease both }
+  .join, .first nav { animation: show .8s .75s ease both }
   @keyframes arrive { from { transform: translateX(46%) rotate(9deg) } }
   @keyframes show { from { opacity: 0 } }
 }
@@ -88,6 +97,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .close { overflow: clip }
   .inside { grid-template-columns: 1fr; gap: 56px }
   .inside img { order: -1; width: 92% }
+  .about div { grid-template-columns: 1fr }
   footer { flex-direction: column }
 }
 </style>
@@ -122,8 +132,19 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
     <ul><li>Three keys.</li><li>One touchpad.</li><li>A motion sensor.</li></ul>
     <img src="img/inside-1000.webp" srcset="img/inside-700.webp 700w, img/inside-1000.webp 1000w, img/inside-1800.webp 1800w" sizes="(max-width: 760px) 85vw, 40vw" width="1097" height="1855" loading="lazy" alt="The mola5 taken apart: screws, lid, circuit board, case, switches, touchpad and keycaps.">
   </section>
+
+  <section class="about" id="about" aria-label="About mola5">
+    <div><h2>What is mola5?</h2><p>mola5 is a MIDI controller that plays like a trumpet and fits in your pocket. It’s small, and it doesn’t give up range or expression.</p></div>
+    <div><h2>How do you play it?</h2><p>Touch the pad and the note plays. Three keys change the note, with trumpet fingering. Tilt it to go higher or lower. Slide your finger for volume, and add a second finger for vibrato.</p></div>
+    <div><h2>How do you know how far to tilt?</h2><p>You can feel it. Haptic feedback gives a small click each time you tilt into the next partial, the next set of higher or lower notes.</p></div>
+    <div><h2>Do you blow into it?</h2><p>No. There’s no mouthpiece. Trumpet players use their lips to reach higher and lower notes, and mola5 uses tilt.</p></div>
+    <div><h2>What makes the sound?</h2><p>Your phone, tablet, computer or synth. mola5 plugs in by USB-C and plays the sounds you already have.</p></div>
+    <div><h2>Do I need to know the trumpet?</h2><p>No. If you do, you already know the fingering.</p></div>
+    <div><h2>When can I get one?</h2><p>Join the <a href="#waitlist">waitlist</a> and we’ll email you when it’s ready.</p></div>
+  </section>
 </main>
 <footer><a href="#waitlist" id="again">Join the waitlist</a><a href="mailto:mola5dotcom@gmail.com">mola5dotcom@gmail.com</a><a href="https://x.com/mola5dotcom">@mola5dotcom</a></footer>
+<nav class="guides" aria-label="Guides"><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a></nav>
 
 <script>
 // Web address of the Google Sheets script (see waitlist/README.md). Until it is filled in, the form says the list is not open.
@@ -141,8 +162,13 @@ form.addEventListener("submit", async e => {
   if (!WAITLIST) return say("The waitlist isn’t open yet. Please try again soon.", "bad");
   send.disabled = true; say("Joining…");
   try {
-    const answer = await (await fetch(WAITLIST, { method: "POST", body: new URLSearchParams({ email: address, website: form.website.value, from }) })).json();
-    if (!answer.ok) throw new Error(answer.error);
+    const body = new URLSearchParams({ email: address, website: form.website.value, from });
+    for (let left = 3; ; left--) {      // when many people join at once the sheet can be busy, so wait a moment and try again; it never adds the same email twice
+      const answer = await fetch(WAITLIST, { method: "POST", body }).then(r => r.json()).catch(() => ({ error: "busy" }));
+      if (answer.ok) break;
+      if (answer.error !== "busy" || !left) throw new Error(answer.error);
+      await new Promise(done => setTimeout(done, (4 - left) * 1500 + Math.random() * 1500));
+    }
     form.innerHTML = '<p class="done" role="status" tabindex="-1">You’re on the list.</p>'; form.firstChild.focus({ preventScroll: true });
   } catch (problem) {
     send.disabled = false; say(problem.message === "email" ? "That email doesn’t look right." : "That didn’t go through. Please try again.", "bad");

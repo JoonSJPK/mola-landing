@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI notes chart: numbers, names and frequencies</title>
+<meta name="description" content="All 128 MIDI notes with their numbers, names and frequencies, plus why middle C is C4 in some apps and C3 in others.">
+<link rel="canonical" href="https://mola5.com/midi-notes/">
+<meta property="og:title" content="MIDI notes chart: numbers, names and frequencies">
+<meta property="og:site_name" content="mola5">
+<meta property="og:description" content="All 128 MIDI notes with their numbers, names and frequencies, plus why middle C is C4 in some apps and C3 in others.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mola5.com/midi-notes/">
+<meta property="og:image" content="https://mola5.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap&text=%F0%9D%84%9E%E2%99%AF" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://mola5.com/midi-notes/","url":"https://mola5.com/midi-notes/","name":"MIDI notes chart: numbers, names and frequencies","description":"All 128 MIDI notes with their numbers, names and frequencies, plus why middle C is C4 in some apps and C3 in others.","dateModified":"2026-12-29","isPartOf":{"@id":"https://mola5.com/#site"},"publisher":{"@type":"Organization","@id":"https://mola5.com/#maker","name":"mola5","url":"https://mola5.com/"}}</script>
+<style>
+:root { --ink: #0a0a0b; --quiet: #6b6b6f; --paper: #fff; --edge: clamp(22px, 6.4vw, 124px) }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+html { background: var(--paper); -webkit-text-size-adjust: 100% }
+body { font: 400 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.5 "Familjen Grotesk", "Helvetica Neue", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
+nav, main, footer { padding-inline: var(--edge) }
+nav { display: flex; flex-wrap: wrap; gap: .4em 1.9em; padding-top: clamp(20px, 3.2vh, 34px); font-size: .9375rem }
+h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -.025em; margin: clamp(48px, 11vh, 120px) 0 .5em; max-width: 14em; text-wrap: balance }
+h2 { font-size: clamp(1.4rem, 1.2rem + .9vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; margin: clamp(48px, 9vh, 96px) 0 .6em }
+p, main ul { max-width: 38em; text-wrap: pretty }
+p + p { margin-top: .8em }
+main ul { padding-left: 1.1em } li + li { margin-top: .4em }
+.small { font-size: .9375rem; color: var(--quiet) }
+.wide { overflow-x: auto; margin-top: 1.5em }
+table { border-collapse: collapse; width: 100% }
+th { font-weight: 500; text-align: left; font-size: .9375rem }
+th, td { padding: .7em 1.4em .7em 0; border-bottom: 1px solid var(--ink); vertical-align: middle }
+tbody th { font-size: inherit }
+td { font-variant-numeric: tabular-nums }
+thead th { vertical-align: bottom }
+.staff { width: 86px; display: block } .staff path { stroke: var(--ink); stroke-width: .9; fill: none } .staff text { font-family: "Noto Music", "Apple Symbols", sans-serif } .clef { font-size: 34px } .sharp { font-size: 19px }
+.valves { width: 70px; display: block } .valves circle { fill: none; stroke: var(--ink); stroke-width: 1.6 } .valves .on { fill: var(--ink) }
+.pick { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 1.4em }
+.pick button { font: inherit; width: 3.2em; height: 3.2em; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer }
+.pick button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.pick output { flex-basis: 100% }
+tr.off { opacity: .22 }
+.more { margin: clamp(60px, 12vh, 130px) 0; border-top: 1px solid var(--ink); padding-top: 1.4em }
+.more p:first-child { font-size: clamp(1.4rem, 1.2rem + .9vw, 2rem); line-height: 1.25; letter-spacing: -.01em }
+footer { display: flex; flex-wrap: wrap; gap: .6em 2em; padding-bottom: clamp(32px, 6vh, 64px); font-size: .9375rem }
+@media (max-width: 760px) {
+  .notes th, .notes td { padding-right: 1em } .notes :is(th, td):nth-child(4) { display: none }
+  .cards thead { display: none } .cards tr { display: block; border-bottom: 1px solid var(--ink); padding: 1.1em 0 } .cards :is(th, td) { display: block; border: 0; padding: 0 } .cards th { font-size: 1.25em; margin-bottom: .3em }
+  .cards td + td::before { content: attr(data-label) ": "; color: var(--quiet) } .cards td:last-child::before { content: none }
+}
+@media print { nav, footer, .more, .pick, .pick + p { display: none } h1 { margin-top: 0 } tr { break-inside: avoid } }
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="/">mola5</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a></nav>
+<main>
+<h1>MIDI notes: every number, name and frequency</h1>
+<p>MIDI gives every note a number from 0 to 127. Middle C is 60, and the A that orchestras tune to is 69. Each step of one is a half step, so adding 12 goes up an octave.</p>
+<h2>Quick chart</h2>
+<p>Find the octave on the left and the note along the top.</p>
+<div class="wide"><table>
+<thead><tr><th>Octave</th><th>C</th><th>C♯</th><th>D</th><th>D♯</th><th>E</th><th>F</th><th>F♯</th><th>G</th><th>G♯</th><th>A</th><th>A♯</th><th>B</th></tr></thead>
+<tbody>
+<tr><th scope="row">-1</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><th scope="row">0</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+<tr><th scope="row">1</th><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td></tr>
+<tr><th scope="row">2</th><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td></tr>
+<tr><th scope="row">3</th><td>48</td><td>49</td><td>50</td><td>51</td><td>52</td><td>53</td><td>54</td><td>55</td><td>56</td><td>57</td><td>58</td><td>59</td></tr>
+<tr><th scope="row">4</th><td>60</td><td>61</td><td>62</td><td>63</td><td>64</td><td>65</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td><td>71</td></tr>
+<tr><th scope="row">5</th><td>72</td><td>73</td><td>74</td><td>75</td><td>76</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>83</td></tr>
+<tr><th scope="row">6</th><td>84</td><td>85</td><td>86</td><td>87</td><td>88</td><td>89</td><td>90</td><td>91</td><td>92</td><td>93</td><td>94</td><td>95</td></tr>
+<tr><th scope="row">7</th><td>96</td><td>97</td><td>98</td><td>99</td><td>100</td><td>101</td><td>102</td><td>103</td><td>104</td><td>105</td><td>106</td><td>107</td></tr>
+<tr><th scope="row">8</th><td>108</td><td>109</td><td>110</td><td>111</td><td>112</td><td>113</td><td>114</td><td>115</td><td>116</td><td>117</td><td>118</td><td>119</td></tr>
+<tr><th scope="row">9</th><td>120</td><td>121</td><td>122</td><td>123</td><td>124</td><td>125</td><td>126</td><td>127</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<h2>Why middle C is C4 in one app and C3 in another</h2>
+<p>MIDI only defines the numbers, not the octave names. This page calls note 60 C4, but some apps and instruments call the same note C3. If your notes seem an octave off, compare the numbers instead of the names.</p>
+<h2>Work out a frequency</h2>
+<p>Frequency = 440 × 2<sup>(note − 69) ÷ 12</sup>. This uses the usual tuning, where A4 is 440 Hz.</p>
+<h2>Common ranges</h2>
+<ul><li>88-key piano: 21 to 108</li><li>Guitar, standard tuning, open low E to open high E: 40 to 64</li><li>B♭ trumpet, low F♯ to high C as written: 52 to 82. See the <a href="/trumpet-notes/">trumpet notes chart</a>.</li></ul>
+<h2>Full list</h2>
+<div class="wide"><table>
+<thead><tr><th>MIDI number</th><th>Note</th><th>Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>C-1</td><td>8.18 Hz</td></tr>
+<tr><th scope="row">1</th><td>C♯-1 / D♭-1</td><td>8.66 Hz</td></tr>
+<tr><th scope="row">2</th><td>D-1</td><td>9.18 Hz</td></tr>
+<tr><th scope="row">3</th><td>D♯-1 / E♭-1</td><td>9.72 Hz</td></tr>
+<tr><th scope="row">4</th><td>E-1</td><td>10.30 Hz</td></tr>
+<tr><th scope="row">5</th><td>F-1</td><td>10.91 Hz</td></tr>
+<tr><th scope="row">6</th><td>F♯-1 / G♭-1</td><td>11.56 Hz</td></tr>
+<tr><th scope="row">7</th><td>G-1</td><td>12.25 Hz</td></tr>
+<tr><th scope="row">8</th><td>G♯-1 / A♭-1</td><td>12.98 Hz</td></tr>
+<tr><th scope="row">9</th><td>A-1</td><td>13.75 Hz</td></tr>
+<tr><th scope="row">10</th><td>A♯-1 / B♭-1</td><td>14.57 Hz</td></tr>
+<tr><th scope="row">11</th><td>B-1</td><td>15.43 Hz</td></tr>
+<tr><th scope="row">12</th><td>C0</td><td>16.35 Hz</td></tr>
+<tr><th scope="row">13</th><td>C♯0 / D♭0</td><td>17.32 Hz</td></tr>
+<tr><th scope="row">14</th><td>D0</td><td>18.35 Hz</td></tr>
+<tr><th scope="row">15</th><td>D♯0 / E♭0</td><td>19.45 Hz</td></tr>
+<tr><th scope="row">16</th><td>E0</td><td>20.60 Hz</td></tr>
+<tr><th scope="row">17</th><td>F0</td><td>21.83 Hz</td></tr>
+<tr><th scope="row">18</th><td>F♯0 / G♭0</td><td>23.12 Hz</td></tr>
+<tr><th scope="row">19</th><td>G0</td><td>24.50 Hz</td></tr>
+<tr><th scope="row">20</th><td>G♯0 / A♭0</td><td>25.96 Hz</td></tr>
+<tr><th scope="row">21</th><td>A0</td><td>27.50 Hz</td></tr>
+<tr><th scope="row">22</th><td>A♯0 / B♭0</td><td>29.14 Hz</td></tr>
+<tr><th scope="row">23</th><td>B0</td><td>30.87 Hz</td></tr>
+<tr><th scope="row">24</th><td>C1</td><td>32.70 Hz</td></tr>
+<tr><th scope="row">25</th><td>C♯1 / D♭1</td><td>34.65 Hz</td></tr>
+<tr><th scope="row">26</th><td>D1</td><td>36.71 Hz</td></tr>
+<tr><th scope="row">27</th><td>D♯1 / E♭1</td><td>38.89 Hz</td></tr>
+<tr><th scope="row">28</th><td>E1</td><td>41.20 Hz</td></tr>
+<tr><th scope="row">29</th><td>F1</td><td>43.65 Hz</td></tr>
+<tr><th scope="row">30</th><td>F♯1 / G♭1</td><td>46.25 Hz</td></tr>
+<tr><th scope="row">31</th><td>G1</td><td>49.00 Hz</td></tr>
+<tr><th scope="row">32</th><td>G♯1 / A♭1</td><td>51.91 Hz</td></tr>
+<tr><th scope="row">33</th><td>A1</td><td>55.00 Hz</td></tr>
+<tr><th scope="row">34</th><td>A♯1 / B♭1</td><td>58.27 Hz</td></tr>
+<tr><th scope="row">35</th><td>B1</td><td>61.74 Hz</td></tr>
+<tr><th scope="row">36</th><td>C2</td><td>65.41 Hz</td></tr>
+<tr><th scope="row">37</th><td>C♯2 / D♭2</td><td>69.30 Hz</td></tr>
+<tr><th scope="row">38</th><td>D2</td><td>73.42 Hz</td></tr>
+<tr><th scope="row">39</th><td>D♯2 / E♭2</td><td>77.78 Hz</td></tr>
+<tr><th scope="row">40</th><td>E2</td><td>82.41 Hz</td></tr>
+<tr><th scope="row">41</th><td>F2</td><td>87.31 Hz</td></tr>
+<tr><th scope="row">42</th><td>F♯2 / G♭2</td><td>92.50 Hz</td></tr>
+<tr><th scope="row">43</th><td>G2</td><td>98.00 Hz</td></tr>
+<tr><th scope="row">44</th><td>G♯2 / A♭2</td><td>103.83 Hz</td></tr>
+<tr><th scope="row">45</th><td>A2</td><td>110.00 Hz</td></tr>
+<tr><th scope="row">46</th><td>A♯2 / B♭2</td><td>116.54 Hz</td></tr>
+<tr><th scope="row">47</th><td>B2</td><td>123.47 Hz</td></tr>
+<tr><th scope="row">48</th><td>C3</td><td>130.81 Hz</td></tr>
+<tr><th scope="row">49</th><td>C♯3 / D♭3</td><td>138.59 Hz</td></tr>
+<tr><th scope="row">50</th><td>D3</td><td>146.83 Hz</td></tr>
+<tr><th scope="row">51</th><td>D♯3 / E♭3</td><td>155.56 Hz</td></tr>
+<tr><th scope="row">52</th><td>E3</td><td>164.81 Hz</td></tr>
+<tr><th scope="row">53</th><td>F3</td><td>174.61 Hz</td></tr>
+<tr><th scope="row">54</th><td>F♯3 / G♭3</td><td>185.00 Hz</td></tr>
+<tr><th scope="row">55</th><td>G3</td><td>196.00 Hz</td></tr>
+<tr><th scope="row">56</th><td>G♯3 / A♭3</td><td>207.65 Hz</td></tr>
+<tr><th scope="row">57</th><td>A3</td><td>220.00 Hz</td></tr>
+<tr><th scope="row">58</th><td>A♯3 / B♭3</td><td>233.08 Hz</td></tr>
+<tr><th scope="row">59</th><td>B3</td><td>246.94 Hz</td></tr>
+<tr><th scope="row">60</th><td>C4</td><td>261.63 Hz</td></tr>
+<tr><th scope="row">61</th><td>C♯4 / D♭4</td><td>277.18 Hz</td></tr>
+<tr><th scope="row">62</th><td>D4</td><td>293.66 Hz</td></tr>
+<tr><th scope="row">63</th><td>D♯4 / E♭4</td><td>311.13 Hz</td></tr>
+<tr><th scope="row">64</th><td>E4</td><td>329.63 Hz</td></tr>
+<tr><th scope="row">65</th><td>F4</td><td>349.23 Hz</td></tr>
+<tr><th scope="row">66</th><td>F♯4 / G♭4</td><td>369.99 Hz</td></tr>
+<tr><th scope="row">67</th><td>G4</td><td>392.00 Hz</td></tr>
+<tr><th scope="row">68</th><td>G♯4 / A♭4</td><td>415.30 Hz</td></tr>
+<tr><th scope="row">69</th><td>A4</td><td>440.00 Hz</td></tr>
+<tr><th scope="row">70</th><td>A♯4 / B♭4</td><td>466.16 Hz</td></tr>
+<tr><th scope="row">71</th><td>B4</td><td>493.88 Hz</td></tr>
+<tr><th scope="row">72</th><td>C5</td><td>523.25 Hz</td></tr>
+<tr><th scope="row">73</th><td>C♯5 / D♭5</td><td>554.37 Hz</td></tr>
+<tr><th scope="row">74</th><td>D5</td><td>587.33 Hz</td></tr>
+<tr><th scope="row">75</th><td>D♯5 / E♭5</td><td>622.25 Hz</td></tr>
+<tr><th scope="row">76</th><td>E5</td><td>659.26 Hz</td></tr>
+<tr><th scope="row">77</th><td>F5</td><td>698.46 Hz</td></tr>
+<tr><th scope="row">78</th><td>F♯5 / G♭5</td><td>739.99 Hz</td></tr>
+<tr><th scope="row">79</th><td>G5</td><td>783.99 Hz</td></tr>
+<tr><th scope="row">80</th><td>G♯5 / A♭5</td><td>830.61 Hz</td></tr>
+<tr><th scope="row">81</th><td>A5</td><td>880.00 Hz</td></tr>
+<tr><th scope="row">82</th><td>A♯5 / B♭5</td><td>932.33 Hz</td></tr>
+<tr><th scope="row">83</th><td>B5</td><td>987.77 Hz</td></tr>
+<tr><th scope="row">84</th><td>C6</td><td>1,046.50 Hz</td></tr>
+<tr><th scope="row">85</th><td>C♯6 / D♭6</td><td>1,108.73 Hz</td></tr>
+<tr><th scope="row">86</th><td>D6</td><td>1,174.66 Hz</td></tr>
+<tr><th scope="row">87</th><td>D♯6 / E♭6</td><td>1,244.51 Hz</td></tr>
+<tr><th scope="row">88</th><td>E6</td><td>1,318.51 Hz</td></tr>
+<tr><th scope="row">89</th><td>F6</td><td>1,396.91 Hz</td></tr>
+<tr><th scope="row">90</th><td>F♯6 / G♭6</td><td>1,479.98 Hz</td></tr>
+<tr><th scope="row">91</th><td>G6</td><td>1,567.98 Hz</td></tr>
+<tr><th scope="row">92</th><td>G♯6 / A♭6</td><td>1,661.22 Hz</td></tr>
+<tr><th scope="row">93</th><td>A6</td><td>1,760.00 Hz</td></tr>
+<tr><th scope="row">94</th><td>A♯6 / B♭6</td><td>1,864.66 Hz</td></tr>
+<tr><th scope="row">95</th><td>B6</td><td>1,975.53 Hz</td></tr>
+<tr><th scope="row">96</th><td>C7</td><td>2,093.00 Hz</td></tr>
+<tr><th scope="row">97</th><td>C♯7 / D♭7</td><td>2,217.46 Hz</td></tr>
+<tr><th scope="row">98</th><td>D7</td><td>2,349.32 Hz</td></tr>
+<tr><th scope="row">99</th><td>D♯7 / E♭7</td><td>2,489.02 Hz</td></tr>
+<tr><th scope="row">100</th><td>E7</td><td>2,637.02 Hz</td></tr>
+<tr><th scope="row">101</th><td>F7</td><td>2,793.83 Hz</td></tr>
+<tr><th scope="row">102</th><td>F♯7 / G♭7</td><td>2,959.96 Hz</td></tr>
+<tr><th scope="row">103</th><td>G7</td><td>3,135.96 Hz</td></tr>
+<tr><th scope="row">104</th><td>G♯7 / A♭7</td><td>3,322.44 Hz</td></tr>
+<tr><th scope="row">105</th><td>A7</td><td>3,520.00 Hz</td></tr>
+<tr><th scope="row">106</th><td>A♯7 / B♭7</td><td>3,729.31 Hz</td></tr>
+<tr><th scope="row">107</th><td>B7</td><td>3,951.07 Hz</td></tr>
+<tr><th scope="row">108</th><td>C8</td><td>4,186.01 Hz</td></tr>
+<tr><th scope="row">109</th><td>C♯8 / D♭8</td><td>4,434.92 Hz</td></tr>
+<tr><th scope="row">110</th><td>D8</td><td>4,698.64 Hz</td></tr>
+<tr><th scope="row">111</th><td>D♯8 / E♭8</td><td>4,978.03 Hz</td></tr>
+<tr><th scope="row">112</th><td>E8</td><td>5,274.04 Hz</td></tr>
+<tr><th scope="row">113</th><td>F8</td><td>5,587.65 Hz</td></tr>
+<tr><th scope="row">114</th><td>F♯8 / G♭8</td><td>5,919.91 Hz</td></tr>
+<tr><th scope="row">115</th><td>G8</td><td>6,271.93 Hz</td></tr>
+<tr><th scope="row">116</th><td>G♯8 / A♭8</td><td>6,644.88 Hz</td></tr>
+<tr><th scope="row">117</th><td>A8</td><td>7,040.00 Hz</td></tr>
+<tr><th scope="row">118</th><td>A♯8 / B♭8</td><td>7,458.62 Hz</td></tr>
+<tr><th scope="row">119</th><td>B8</td><td>7,902.13 Hz</td></tr>
+<tr><th scope="row">120</th><td>C9</td><td>8,372.02 Hz</td></tr>
+<tr><th scope="row">121</th><td>C♯9 / D♭9</td><td>8,869.84 Hz</td></tr>
+<tr><th scope="row">122</th><td>D9</td><td>9,397.27 Hz</td></tr>
+<tr><th scope="row">123</th><td>D♯9 / E♭9</td><td>9,956.06 Hz</td></tr>
+<tr><th scope="row">124</th><td>E9</td><td>10,548.08 Hz</td></tr>
+<tr><th scope="row">125</th><td>F9</td><td>11,175.30 Hz</td></tr>
+<tr><th scope="row">126</th><td>F♯9 / G♭9</td><td>11,839.82 Hz</td></tr>
+<tr><th scope="row">127</th><td>G9</td><td>12,543.85 Hz</td></tr>
+</tbody></table></div>
+<div class="more"><p>mola5 is a MIDI controller that plays like a trumpet and fits in your pocket. Three keys, the same fingering, and tilt to go higher or lower.</p><p><a href="/#waitlist">Join the waitlist</a></p></div>
+</main>
+<footer><a href="/">mola5</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a><a href="mailto:mola5dotcom@gmail.com">mola5dotcom@gmail.com</a></footer>
+</body>
+</html>
