@@ -49,6 +49,18 @@ thead th { vertical-align: bottom }
 .pick button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
 .pick output { flex-basis: 100% }
 tr.off { opacity: .22 }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.6em 0 0 }
+.tabs button { font: inherit; padding: .5em .9em; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer }
+.tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.tools { display: flex; gap: 1.6em; margin-top: 1em } .tools button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; padding: .4em 0 }
+.js .part:not(.shown) { display: none } .part h2 { margin-top: 1.4em }
+.row, .pair { display: flex; align-items: flex-start } .row { margin-top: .4em } .row .pair:first-child { flex: 358 } .row .pair + .pair { flex: 300 } .row .pair + .pair .head { display: none }
+.sheet svg { min-width: 0; height: auto; display: block } .sheet path { stroke: var(--ink); stroke-width: .8; fill: none } .sheet .stem { stroke-width: 1.2 } .sheet .flag { stroke-width: 1.8 }
+.sheet text { font: 500 12px "Familjen Grotesk", sans-serif; text-anchor: middle; fill: currentColor } .sheet .clef { font: 34px "Noto Music", "Apple Symbols", sans-serif; text-anchor: start } .sheet .sign { font: 19px "Noto Music", "Apple Symbols", sans-serif; text-anchor: start } .sheet .time { font-size: 19px }
+.sheet ellipse, .sheet circle { fill: currentColor } .sheet .open { fill: var(--paper); stroke: currentColor; stroke-width: 1.6 } .sheet .v { fill: none; stroke: currentColor; stroke-width: .9 } .sheet .v.on { fill: currentColor }
+.from { display: none } .sheet .now { color: #d8341f }
+.part ol { padding-left: 1.3em; margin-top: 1em } .part ol small { color: var(--quiet); font-size: .8em }
+@media screen and (max-width: 760px) { .row { display: block; margin: 0 } .row .pair + .pair .head { display: block } }
 .more { margin: clamp(60px, 12vh, 130px) 0; border-top: 1px solid var(--ink); padding-top: 1.4em }
 .more p:first-child { font-size: clamp(1.4rem, 1.2rem + .9vw, 2rem); line-height: 1.25; letter-spacing: -.01em }
 footer { display: flex; flex-wrap: wrap; gap: .6em 2em; padding-bottom: clamp(32px, 6vh, 64px); font-size: .9375rem }
@@ -57,11 +69,11 @@ footer { display: flex; flex-wrap: wrap; gap: .6em 2em; padding-bottom: clamp(32
   .cards thead { display: none } .cards tr { display: block; border-bottom: 1px solid var(--ink); padding: 1.1em 0 } .cards :is(th, td) { display: block; border: 0; padding: 0 } .cards th { font-size: 1.25em; margin-bottom: .3em }
   .cards td + td::before { content: attr(data-label) ": "; color: var(--quiet) } .cards td:last-child::before { content: none }
 }
-@media print { nav, footer, .more, .pick, .pick + p { display: none } h1 { margin-top: 0 } tr { break-inside: avoid } }
+@media print { nav, footer, .more, .pick, .pick + p, .tabs, .tools, .noprint { display: none } h1 { margin-top: 0; font-size: 2rem } .part h2 { margin: .4em 0 0 } .row { break-inside: avoid } main:has(.part) > :is(h1, h1 + p), .part h2 ~ h2, .part ol { display: none } .part .from { display: block; margin-top: 2em } tr { break-inside: avoid } }
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="/">mola5</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a></nav>
+<nav aria-label="Main"><a href="/">mola5</a><a href="/auld-lang-syne/">Auld Lang Syne</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a></nav>
 <main>
 <h1>Trumpet notes and fingering chart</h1>
 <p>Every note on a B♭ trumpet from low F♯ to high C, with its fingering, the note you actually hear, and its MIDI number. A filled circle means press that valve.</p>
@@ -112,7 +124,7 @@ footer { display: flex; flex-wrap: wrap; gap: .6em 2em; padding-bottom: clamp(32
 <p>The “Also works” column lists other valve combinations that reach the same note. They can be slightly out of tune, so use the main fingering first. They’re handy for fast passages and trills.</p>
 <div class="more"><p>mola5 is a MIDI controller that plays like a trumpet and fits in your pocket. Three keys, the same fingering, and tilt to go higher or lower.</p><p><a href="/#waitlist">Join the waitlist</a></p></div>
 </main>
-<footer><a href="/">mola5</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a><a href="mailto:mola5dotcom@gmail.com">mola5dotcom@gmail.com</a></footer>
+<footer><a href="/">mola5</a><a href="/auld-lang-syne/">Auld Lang Syne</a><a href="/trumpet-notes/">Trumpet notes</a><a href="/midi-notes/">MIDI notes</a><a href="/trumpet-midi-controllers/">Trumpet MIDI controllers</a><a href="mailto:mola5dotcom@gmail.com">mola5dotcom@gmail.com</a></footer>
 <script>
 const buttons = [...document.querySelectorAll(".pick button")], out = document.querySelector("output"), rows = [...document.querySelectorAll("tbody tr")];
 buttons.forEach(b => b.addEventListener("click", () => {
